@@ -4,7 +4,7 @@
         "description": "This is a simple bookmark management API.",
         "title": "Bookmark Management API",
         "contact": {},
-        "version": "0.0.1"
+        "version": "0.0.2"
     },
     "basePath": "/",
     "paths": {
