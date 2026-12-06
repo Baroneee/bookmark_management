@@ -15,12 +15,12 @@ type ShortenURL struct {
 	mock.Mock
 }
 
-// CreateShorternLink provides a mock function with given fields: ctx, url, expireTime
-func (_m *ShortenURL) CreateShorternLink(ctx context.Context, url string, expireTime time.Duration) (string, error) {
+// CreateShortenLink provides a mock function with given fields: ctx, url, expireTime
+func (_m *ShortenURL) CreateShortenLink(ctx context.Context, url string, expireTime time.Duration) (string, error) {
 	ret := _m.Called(ctx, url, expireTime)
 
 	if len(ret) == 0 {
-		panic("no return value specified for CreateShorternLink")
+		panic("no return value specified for CreateShortenLink")
 	}
 
 	var r0 string

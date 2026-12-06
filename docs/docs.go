@@ -69,19 +69,19 @@ const docTemplate = `{
                 }
             }
         },
-        "/v1/links/shortern": {
+        "/v1/links/shorten": {
             "post": {
-                "description": "Generate shortern link",
+                "description": "Generate a shortened link",
                 "consumes": [
                     "application/json"
                 ],
                 "produces": [
-                    "application/jsons"
+                    "application/json"
                 ],
                 "tags": [
                     "link"
                 ],
-                "summary": "Generate shortern link",
+                "summary": "Generate shortened link",
                 "parameters": [
                     {
                         "description": "Input required",
@@ -143,9 +143,9 @@ const docTemplate = `{
 
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
-	Version:          "1.0.0",
+	Version:          "0.0.1",
 	Host:             "",
-	BasePath:         "",
+	BasePath:         "/",
 	Schemes:          []string{},
 	Title:            "Bookmark Management API",
 	Description:      "This is a simple bookmark management API.",

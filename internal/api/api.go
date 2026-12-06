@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/Baroneee/EBVN_Assignment_1/docs"
 	_ "github.com/Baroneee/EBVN_Assignment_1/docs"
 	"github.com/Baroneee/EBVN_Assignment_1/internal/handler"
 	"github.com/Baroneee/EBVN_Assignment_1/internal/repository"
@@ -61,8 +62,9 @@ func (e *engine) initRoutes() {
 	shortenURLHandler := handler.NewShortenURL(shortenURLSvc)
 
 	healthCheckHandler := handler.NewHealthCheck(healthCheckSvc)
+	docs.SwaggerInfo.BasePath = e.cfg.BasePath
 	e.app.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	e.app.GET("/health", healthCheckHandler.Check)
-	e.app.POST("/v1/links/shortern", shortenURLHandler.CreateShorternLink)
+	e.app.POST("/v1/links/shorten", shortenURLHandler.CreateShortenLink)
 	e.app.GET("/v1/links/redirect/:code", shortenURLHandler.Redirect)
 }

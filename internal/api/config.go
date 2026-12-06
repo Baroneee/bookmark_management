@@ -7,6 +7,7 @@ type Config struct {
 	ServiceName string `envconfig:"APP_NAME" default:"bookmark-service"`
 	AppPort     int    `envconfig:"APP_PORT" default:"8081"`
 	InstanceID  string `envconfig:"INSTANCE_ID" default:""`
+	BasePath    string `envconfig:"APP_BASE_PATH" default:"/"` 
 }
 
 // NewConfig loads application settings from environment variables.

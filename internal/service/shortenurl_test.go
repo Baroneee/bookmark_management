@@ -98,7 +98,7 @@ func TestShortenURL(t *testing.T) {
 			shortenSvc := NewShortenURL(mockStorage)
 
 			if tc.operation == "create" {
-				code, err := shortenSvc.CreateShorternLink(context.Background(), "https://example.com", time.Hour)
+				code, err := shortenSvc.CreateShortenLink(context.Background(), "https://example.com", time.Hour)
 				assert.ErrorIs(t, err, tc.expectedError)
 				if tc.verifyCode {
 					assert.Len(t, code, defaultCodeLength)

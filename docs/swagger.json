@@ -4,8 +4,9 @@
         "description": "This is a simple bookmark management API.",
         "title": "Bookmark Management API",
         "contact": {},
-        "version": "1.0.0"
+        "version": "0.0.1"
     },
+    "basePath": "/",
     "paths": {
         "/health": {
             "get": {
@@ -60,19 +61,19 @@
                 }
             }
         },
-        "/v1/links/shortern": {
+        "/v1/links/shorten": {
             "post": {
-                "description": "Generate shortern link",
+                "description": "Generate a shortened link",
                 "consumes": [
                     "application/json"
                 ],
                 "produces": [
-                    "application/jsons"
+                    "application/json"
                 ],
                 "tags": [
                     "link"
                 ],
-                "summary": "Generate shortern link",
+                "summary": "Generate shortened link",
                 "parameters": [
                     {
                         "description": "Input required",
