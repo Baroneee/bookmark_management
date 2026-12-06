@@ -6,7 +6,7 @@ import (
 )
 
 // @title Bookmark Management API
-// @version 0.0.1
+// @version 0.0.2
 // @description This is a simple bookmark management API.
 // @BasePath /
 // main starts the bookmark management API.
