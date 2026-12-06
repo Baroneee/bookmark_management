@@ -1,7 +1,7 @@
-.PHONY: run swagger test dev-run
+.PHONY: run swagger test dev-run docker-push
 IMG_NAME=baroneee/baronee
 GIT_TAG := $(shell git describe --tags --exact-match --abbrev=0 2>/dev/null)
-IMG_TAG := lastest
+IMG_TAG := latest
 
 ifneq ($(GIT_TAG),)
 	IMG_TAG := $(GIT_TAG)
@@ -47,4 +47,8 @@ docker-login:
 	echo "$(DOCKER_PASSWORD)" | docker login -u "$(DOCKER_USERNAME)" --password-stdin
 
 docker-release:
+	docker push $(IMG_NAME):$(IMG_TAG)
+
+docker-push:
+	docker tag bookmark_service:dev $(IMG_NAME):$(IMG_TAG)
 	docker push $(IMG_NAME):$(IMG_TAG)
