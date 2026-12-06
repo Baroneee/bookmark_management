@@ -1,3 +1,4 @@
+basePath: /
 definitions:
   handler.shortenLinkInput:
     properties:
@@ -23,7 +24,7 @@ info:
   contact: {}
   description: This is a simple bookmark management API.
   title: Bookmark Management API
-  version: 1.0.0
+  version: 0.0.1
 paths:
   /health:
     get:
@@ -59,11 +60,11 @@ paths:
           description: Found
       tags:
       - link
-  /v1/links/shortern:
+  /v1/links/shorten:
     post:
       consumes:
       - application/json
-      description: Generate shortern link
+      description: Generate a shortened link
       parameters:
       - description: Input required
         in: body
@@ -72,7 +73,7 @@ paths:
         schema:
           $ref: '#/definitions/handler.shortenLinkInput'
       produces:
-      - application/jsons
+      - application/json
       responses:
         "200":
           description: OK
@@ -80,7 +81,7 @@ paths:
             additionalProperties:
               type: string
             type: object
-      summary: Generate shortern link
+      summary: Generate shortened link
       tags:
       - link
 swagger: "2.0"

@@ -35,7 +35,7 @@ func TestShortenURL(t *testing.T) {
 			operation: "create",
 			body:      `{"url":"https://example.com","expireTime":7200}`,
 			setupMockService: func(mockSvc *svc_mocks.ShortenURL) {
-				mockSvc.On("CreateShorternLink", mock.Anything, "https://example.com", 2*time.Hour).
+				mockSvc.On("CreateShortenLink", mock.Anything, "https://example.com", 2*time.Hour).
 					Return("abc1234", nil)
 			},
 			expectedCode: http.StatusOK,
@@ -62,7 +62,7 @@ func TestShortenURL(t *testing.T) {
 			operation: "create",
 			body:      `{"url":"https://example.com"}`,
 			setupMockService: func(mockSvc *svc_mocks.ShortenURL) {
-				mockSvc.On("CreateShorternLink", mock.Anything, "https://example.com", time.Duration(0)).
+				mockSvc.On("CreateShortenLink", mock.Anything, "https://example.com", time.Duration(0)).
 					Return("", assert.AnError)
 			},
 			expectedCode: http.StatusInternalServerError,
@@ -136,10 +136,10 @@ func TestShortenURL(t *testing.T) {
 			tc.setupMockService(mockSvc)
 
 			if tc.operation == "create" {
-				ctx.Request = httptest.NewRequest(http.MethodPost, "/v1/links/shortern",
+				ctx.Request = httptest.NewRequest(http.MethodPost, "/v1/links/shorten",
 					bytes.NewBufferString(tc.body))
 				ctx.Request.Header.Set("Content-Type", "application/json")
-				NewShortenURL(mockSvc).CreateShorternLink(ctx)
+				NewShortenURL(mockSvc).CreateShortenLink(ctx)
 			} else {
 				ctx.Request = httptest.NewRequest(http.MethodGet,
 					"/v1/links/redirect/"+tc.code, nil)

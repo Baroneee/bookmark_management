@@ -6,9 +6,9 @@ import (
 )
 
 // @title Bookmark Management API
-// @version 1.0.0
+// @version 0.0.1
 // @description This is a simple bookmark management API.
-// BasePath
+// @BasePath /
 // main starts the bookmark management API.
 func main() {
 	cfg, err := api.NewConfig()

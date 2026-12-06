@@ -18,9 +18,9 @@ var errCodeGenerationAttemptsExceeded = errors.New("unable to generate a unique 
 
 // ShortenURL creates and stores shortened URL codes.
 //
-//go:generate mockery --name=ShortenURL --filename=shorternurl.go --outpkg svc_mocks
+//go:generate mockery --name=ShortenURL --filename=shortenurl.go --outpkg svc_mocks
 type ShortenURL interface {
-	CreateShorternLink(ctx context.Context, url string, expireTime time.Duration) (string, error)
+	CreateShortenLink(ctx context.Context, url string, expireTime time.Duration) (string, error)
 	GetUrlFromCode(ctx context.Context, code string) (string, error)
 }
 
@@ -33,9 +33,9 @@ func NewShortenURL(r repository.URLStorage) ShortenURL {
 	return &shortenURL{r: r}
 }
 
-// CreateShorternLink generates a random code, stores the URL under that code,
+// CreateShortenLink generates a random code, stores the URL under that code,
 // and returns the generated code.
-func (s *shortenURL) CreateShorternLink(ctx context.Context, url string, expireTime time.Duration) (string, error) {
+func (s *shortenURL) CreateShortenLink(ctx context.Context, url string, expireTime time.Duration) (string, error) {
 	for attempt := 0; attempt < maxCodeGenerationAttempts; attempt++ {
 		code, err := generateCode()
 		if err != nil {

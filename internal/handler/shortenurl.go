@@ -11,7 +11,7 @@ import (
 
 // ShortenLink handles HTTP requests for creating shortened links.
 type ShortenLink interface {
-	CreateShorternLink(c *gin.Context)
+	CreateShortenLink(c *gin.Context)
 	Redirect(c *gin.Context)
 }
 
@@ -27,19 +27,19 @@ func NewShortenURL(svc service.ShortenURL) ShortenLink {
 // shortenLinkInput contains the URL submitted for shortening.
 type shortenLinkInput struct {
 	URL        string `json:"url" binding:"required,url"`
-	ExpireTime int    `json:"expireTime" binding:"gte=0,lte=604800"` 
+	ExpireTime int    `json:"expireTime" binding:"gte=0,lte=604800"`
 }
 
-// @Summary Generate shortern link
-// @Description Generate shortern link
+// @Summary Generate shortened link
+// @Description Generate a shortened link
 // @Tags link
 // @Accept application/json
-// @Produce application/jsons
+// @Produce application/json
 // @Param input body shortenLinkInput true "Input required"
 // @Success 200 {object} map[string]string
-// @Router /v1/links/shortern [post]
-// CreateShorternLink generates a shortened link and writes the result as JSON.
-func (h *shortenURL) CreateShorternLink(c *gin.Context) {
+// @Router /v1/links/shorten [post]
+// CreateShortenLink generates a shortened link and writes the result as JSON.
+func (h *shortenURL) CreateShortenLink(c *gin.Context) {
 	input := &shortenLinkInput{}
 
 	if err := c.ShouldBindBodyWithJSON(input); err != nil {
@@ -47,7 +47,7 @@ func (h *shortenURL) CreateShorternLink(c *gin.Context) {
 		return
 	}
 
-	code, err := h.svc.CreateShorternLink(c, input.URL, time.Duration(input.ExpireTime)*time.Second)
+	code, err := h.svc.CreateShortenLink(c, input.URL, time.Duration(input.ExpireTime)*time.Second)
 	if err != nil {
 		c.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Internal Server Error"})
 		return
@@ -55,7 +55,6 @@ func (h *shortenURL) CreateShorternLink(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"code": code})
 }
-
 
 // Redirect retrieves the original URL for a given code and redirects the client to that URL.
 // @Tags link
