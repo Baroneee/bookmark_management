@@ -2,7 +2,9 @@ package main
 
 import (
 	"github.com/Baroneee/EBVN_Assignment_1/internal/api"
+	"github.com/Baroneee/EBVN_Assignment_1/internal/app/model"
 	"github.com/Baroneee/EBVN_Assignment_1/pkg/redis"
+	"github.com/Baroneee/EBVN_Assignment_1/pkg/sqldb"
 )
 
 // @title Bookmark Management API
@@ -21,7 +23,13 @@ func main() {
 		panic(err)
 	}
 
-	app := api.NewEngine(cfg, redisClient)
+	sqlDB, err := sqldb.NewClient("")
+	if err != nil {
+		panic(err)
+	}
+	sqlDB.AutoMigrate(&model.User{})
+
+	app := api.NewEngine(cfg, redisClient, sqlDB)
 	err = app.Start()
 	if err != nil {
 		panic(err)

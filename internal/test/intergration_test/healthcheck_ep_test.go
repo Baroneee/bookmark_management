@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/Baroneee/EBVN_Assignment_1/internal/api"
-	"github.com/Baroneee/EBVN_Assignment_1/internal/service"
+	"github.com/Baroneee/EBVN_Assignment_1/internal/app/service"
 	redisPkg "github.com/Baroneee/EBVN_Assignment_1/pkg/redis"
 	"github.com/go-playground/assert/v2"
 )
@@ -46,6 +46,7 @@ func TestHealthCheckEndpoint(t *testing.T) {
 				InstanceID:  "test-instance-id",
 			},
 				redisPkg.InitMockRedis(t),
+				nil,
 			)
 			rec, req := tc.setupTestRequest()
 			testAPIEngine.ServerHTTP(rec, req)

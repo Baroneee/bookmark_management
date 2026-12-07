@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Baroneee/EBVN_Assignment_1/internal/service"
-	svc_mocks "github.com/Baroneee/EBVN_Assignment_1/internal/service/mocks"
+	"github.com/Baroneee/EBVN_Assignment_1/internal/app/service"
+	svc_mocks "github.com/Baroneee/EBVN_Assignment_1/internal/app/service/mocks"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"

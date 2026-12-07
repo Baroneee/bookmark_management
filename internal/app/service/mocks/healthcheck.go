@@ -3,7 +3,7 @@
 package svc_mocks
 
 import (
-	service "github.com/Baroneee/EBVN_Assignment_1/internal/service"
+	service "github.com/Baroneee/EBVN_Assignment_1/internal/app/service"
 	mock "github.com/stretchr/testify/mock"
 )
 

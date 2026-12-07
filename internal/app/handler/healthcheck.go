@@ -3,7 +3,7 @@ package handler
 import (
 	"net/http"
 
-	"github.com/Baroneee/EBVN_Assignment_1/internal/service"
+	"github.com/Baroneee/EBVN_Assignment_1/internal/app/service"
 	"github.com/gin-gonic/gin"
 )
 

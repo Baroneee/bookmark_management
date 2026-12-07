@@ -11,6 +11,19 @@ definitions:
     required:
     - url
     type: object
+  model.User:
+    properties:
+      displayName:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+    type: object
   service.HealthResponse:
     properties:
       instance_id:
@@ -19,6 +32,23 @@ definitions:
         type: string
       service_name:
         type: string
+    type: object
+  user.registerInput:
+    properties:
+      display_name:
+        type: string
+      email:
+        type: string
+      password:
+        minLength: 8
+        type: string
+      username:
+        type: string
+    required:
+    - display_name
+    - email
+    - password
+    - username
     type: object
 info:
   contact: {}
@@ -84,4 +114,31 @@ paths:
       summary: Generate shortened link
       tags:
       - link
+  /v1/users/register:
+    post:
+      consumes:
+      - application/json
+      description: Create a new user
+      parameters:
+      - description: Input required
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/user.registerInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            properties:
+              ' message':
+                type: string
+              data:
+                $ref: '#/definitions/model.User'
+            type: object
+      summary: Create a new user
+      tags:
+      - user
 swagger: "2.0"

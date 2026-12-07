@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	repository "github.com/Baroneee/EBVN_Assignment_1/internal/repository"
+	repository "github.com/Baroneee/EBVN_Assignment_1/internal/app/repository"
 	"github.com/stretchr/testify/mock"
 )
 

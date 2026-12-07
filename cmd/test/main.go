@@ -1,20 +1,22 @@
 package main
 
 import (
-	"context"
-	"time"
-
-	"github.com/Baroneee/EBVN_Assignment_1/pkg/redis"
+	"github.com/Baroneee/EBVN_Assignment_1/internal/app/model"
+	"github.com/Baroneee/EBVN_Assignment_1/pkg/sqldb"
 )
 
 // main exercises the configured Redis clients.
 func main() {
-	ctx := context.Background()
+	db, err := sqldb.NewClient("")
+	if err != nil {
+		panic(err)
+	}
 
-	rdb, _ := redis.NewClient("")
-
-	rdb.Set(ctx, "123", "google.com", time.Hour)
-
-	cacheRedisDB, _ := redis.NewClient("CACHE")
-	cacheRedisDB.Set(ctx, "hjk", "huhuhuhuhu", time.Hour)
+	db.AutoMigrate(&model.User{})
+	db.Create(&model.User{
+		Username: "admin2",
+		Password: "admin2",
+		DisplayName: "Admin 2",
+		Email: "chibao1@example.com",
+	})
 }
