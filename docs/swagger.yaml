@@ -11,17 +11,9 @@ definitions:
     required:
     - url
     type: object
-  model.User:
+  response.ErrorResponse:
     properties:
-      displayName:
-        type: string
-      email:
-        type: string
-      id:
-        type: string
-      password:
-        type: string
-      username:
+      error:
         type: string
     type: object
   service.HealthResponse:
@@ -50,6 +42,24 @@ definitions:
     - password
     - username
     type: object
+  user.registerResponse:
+    properties:
+      data:
+        $ref: '#/definitions/user.registeredUserResponse'
+      message:
+        type: string
+    type: object
+  user.registeredUserResponse:
+    properties:
+      displayName:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      username:
+        type: string
+    type: object
 info:
   contact: {}
   description: This is a simple bookmark management API.
@@ -69,10 +79,12 @@ paths:
         "500":
           description: Internal Server Error
           schema:
-            type: string
+            additionalProperties:
+              type: string
+            type: object
       summary: Check the health of the service
       tags:
-      - heatlh-check
+      - health-check
   /v1/links/redirect/{code}:
     get:
       consumes:
@@ -88,6 +100,24 @@ paths:
       responses:
         "302":
           description: Found
+        "400":
+          description: Missing code
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Code does not exist
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
       tags:
       - link
   /v1/links/shorten:
@@ -111,6 +141,18 @@ paths:
             additionalProperties:
               type: string
             type: object
+        "400":
+          description: Invalid input
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
       summary: Generate shortened link
       tags:
       - link
@@ -118,7 +160,7 @@ paths:
     post:
       consumes:
       - application/json
-      description: Create a new user
+      description: Registers a user with a unique username and email address.
       parameters:
       - description: Input required
         in: body
@@ -130,14 +172,19 @@ paths:
       - application/json
       responses:
         "200":
-          description: Success
+          description: User registered successfully
           schema:
-            properties:
-              ' message':
-                type: string
-              data:
-                $ref: '#/definitions/model.User'
+            $ref: '#/definitions/user.registerResponse'
+        "400":
+          description: Invalid input or username/email already exists
+          schema:
+            additionalProperties:
+              type: string
             type: object
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
       summary: Create a new user
       tags:
       - user

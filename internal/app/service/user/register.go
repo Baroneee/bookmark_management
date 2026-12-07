@@ -7,6 +7,7 @@ import (
 	"github.com/Baroneee/EBVN_Assignment_1/pkg/utils"
 )
 
+// Register hashes the password and persists a new user through the repository.
 func (u *userService) Register(ctx context.Context, displayName, username, password, email string) (*model.User, error) {
 	hashPwd := utils.HashString(password)
 

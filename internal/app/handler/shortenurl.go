@@ -37,6 +37,8 @@ type shortenLinkInput struct {
 // @Produce application/json
 // @Param input body shortenLinkInput true "Input required"
 // @Success 200 {object} map[string]string
+// @Failure 400 {object} map[string]string "Invalid input"
+// @Failure 500 {object} map[string]string "Internal Server Error"
 // @Router /v1/links/shorten [post]
 // CreateShortenLink generates a shortened link and writes the result as JSON.
 func (h *shortenURL) CreateShortenLink(c *gin.Context) {
@@ -62,6 +64,9 @@ func (h *shortenURL) CreateShortenLink(c *gin.Context) {
 // @Produce application/json
 // @Param code path string true "Shortened code"
 // @Success 302
+// @Failure 400 {object} map[string]string "Missing code"
+// @Failure 404 {object} map[string]string "Code does not exist"
+// @Failure 500 {object} map[string]string "Internal Server Error"
 // @Router /v1/links/redirect/{code} [get]
 func (h *shortenURL) Redirect(c *gin.Context) {
 	code := c.Param("code")

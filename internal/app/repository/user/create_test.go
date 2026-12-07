@@ -13,34 +13,57 @@ func TestUserRepository_CreateUser(t *testing.T) {
 	t.Parallel()
 	testCases := []struct {
 		name    string
-		setupDB   func(t *testing.T) *gorm.DB	
-		
+		setupDB func(t *testing.T) *gorm.DB
+
 		inputModelUser *model.User
 
-		expectedErrStr error
-		verifyFunc func(db *gorm.DB, inputUsername, inputEmail string)
+		expectedErr error
+		verifyFunc  func(db *gorm.DB, inputUsername, inputEmail string)
 	}{
 		{
-			name : "normal case: create user successfully",
+			name: "normal case: create user successfully",
 			setupDB: func(t *testing.T) *gorm.DB {
 				return fixtures.NewFixture(t, &fixtures.UserCommonTestDB{})
 			},
 			inputModelUser: &model.User{
-				ID: "3d64662d-8498-4390-8cbf-9e34081980e7",
-				Username: "testuser2",
-				Email:    "hehe1@haha12.com",
+				ID:          "3d64662d-8498-4390-8cbf-9e34081980e7",
+				Username:    "testuser2",
+				Email:       "hehe1@haha12.com",
 				DisplayName: "Test User",
-				Password: "testuser",
+				Password:    "testuser",
 			},
 
 			verifyFunc: func(db *gorm.DB, inputUsername, inputEmail string) {
 				user := &model.User{}
 				err := db.Where("username = ?", inputUsername).First(&user).Error
-				assert.Nil(t,err)
+				assert.Nil(t, err)
 				assert.Equal(t, inputUsername, user.Username)
 				assert.Equal(t, inputEmail, user.Email)
 			},
-
+		},
+		{
+			name: "duplicate username returns mapped error",
+			setupDB: func(t *testing.T) *gorm.DB {
+				return fixtures.NewFixture(t, &fixtures.UserCommonTestDB{})
+			},
+			inputModelUser: &model.User{
+				ID:       "3d64662d-8498-4390-8cbf-9e34081980f0",
+				Username: "testuser",
+				Email:    "new@example.com",
+			},
+			expectedErr: ErrDuplicateUsername,
+		},
+		{
+			name: "duplicate email returns mapped error",
+			setupDB: func(t *testing.T) *gorm.DB {
+				return fixtures.NewFixture(t, &fixtures.UserCommonTestDB{})
+			},
+			inputModelUser: &model.User{
+				ID:       "3d64662d-8498-4390-8cbf-9e34081980f1",
+				Username: "newuser",
+				Email:    "hehe@haha.com",
+			},
+			expectedErr: ErrDuplicateEmail,
 		},
 	}
 
@@ -54,7 +77,11 @@ func TestUserRepository_CreateUser(t *testing.T) {
 			testRepo := NewUserRepository(mockDB)
 
 			err := testRepo.CreateUser(ctx, tc.inputModelUser)
-			assert.ErrorIs(t, tc.expectedErrStr, err)
+			if tc.expectedErr != nil {
+				assert.ErrorIs(t, err, tc.expectedErr)
+			} else {
+				assert.NoError(t, err)
+			}
 			if tc.verifyFunc != nil {
 				tc.verifyFunc(mockDB, tc.inputModelUser.Username, tc.inputModelUser.Email)
 			}

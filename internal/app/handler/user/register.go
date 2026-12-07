@@ -16,14 +16,30 @@ type registerInput struct {
 	Email       string `json:"email" binding:"required,email"`
 }
 
-//Register Create a new user
+// registeredUserResponse contains only public user fields returned by the API.
+type registeredUserResponse struct {
+	ID          string `json:"id"`
+	Username    string `json:"username"`
+	DisplayName string `json:"displayName"`
+	Email       string `json:"email"`
+}
+
+// registerResponse is the successful user-registration response body.
+type registerResponse struct {
+	Data    registeredUserResponse `json:"data"`
+	Message string                 `json:"message"`
+}
+
+// Register creates a new user.
 // @Summary Create a new user
-// @Description Create a new user
+// @Description Registers a user with a unique username and email address.
 // @Tags user
 // @Accept application/json
 // @Produce application/json
 // @Param input body registerInput true "Input required"
-// @Success 200 {object} object{data=model.User, message=string} "Success"
+// @Success 200 {object} registerResponse "User registered successfully"
+// @Failure 400 {object} map[string]string "Invalid input or username/email already exists"
+// @Failure 500 {object} response.ErrorResponse "Internal server error"
 // @Router /v1/users/register [post]
 func (h *userHandler) Register(c *gin.Context) {
 	input := &registerInput{}
@@ -45,8 +61,13 @@ func (h *userHandler) Register(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, gin.H{
-		"data":    user,
-		"message": "User registered successfully",
+	c.JSON(http.StatusOK, registerResponse{
+		Data: registeredUserResponse{
+			ID:          user.ID,
+			Username:    user.Username,
+			DisplayName: user.DisplayName,
+			Email:       user.Email,
+		},
+		Message: "User registered successfully",
 	})
 }

@@ -23,7 +23,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "heatlh-check"
+                    "health-check"
                 ],
                 "summary": "Check the health of the service",
                 "responses": {
@@ -36,7 +36,10 @@ const docTemplate = `{
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "type": "string"
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
                         }
                     }
                 }
@@ -65,6 +68,33 @@ const docTemplate = `{
                 "responses": {
                     "302": {
                         "description": "Found"
+                    },
+                    "400": {
+                        "description": "Missing code",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Code does not exist",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
                     }
                 }
             }
@@ -102,13 +132,31 @@ const docTemplate = `{
                                 "type": "string"
                             }
                         }
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
                     }
                 }
             }
         },
         "/v1/users/register": {
             "post": {
-                "description": "Create a new user",
+                "description": "Registers a user with a unique username and email address.",
                 "consumes": [
                     "application/json"
                 ],
@@ -132,17 +180,24 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "Success",
+                        "description": "User registered successfully",
+                        "schema": {
+                            "$ref": "#/definitions/user.registerResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid input or username/email already exists",
                         "schema": {
                             "type": "object",
-                            "properties": {
-                                " message": {
-                                    "type": "string"
-                                },
-                                "data": {
-                                    "$ref": "#/definitions/model.User"
-                                }
+                            "additionalProperties": {
+                                "type": "string"
                             }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/response.ErrorResponse"
                         }
                     }
                 }
@@ -166,22 +221,10 @@ const docTemplate = `{
                 }
             }
         },
-        "model.User": {
+        "response.ErrorResponse": {
             "type": "object",
             "properties": {
-                "displayName": {
-                    "type": "string"
-                },
-                "email": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "password": {
-                    "type": "string"
-                },
-                "username": {
+                "error": {
                     "type": "string"
                 }
             }
@@ -218,6 +261,34 @@ const docTemplate = `{
                 "password": {
                     "type": "string",
                     "minLength": 8
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "user.registerResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/user.registeredUserResponse"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "user.registeredUserResponse": {
+            "type": "object",
+            "properties": {
+                "displayName": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
                 },
                 "username": {
                     "type": "string"
