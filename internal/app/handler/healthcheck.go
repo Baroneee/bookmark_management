@@ -3,7 +3,7 @@ package handler
 import (
 	"net/http"
 
-	"github.com/Baroneee/EBVN_Assignment_1/internal/service"
+	"github.com/Baroneee/EBVN_Assignment_1/internal/app/service"
 	"github.com/gin-gonic/gin"
 )
 
@@ -26,10 +26,10 @@ func NewHealthCheck(svc service.HealthCheck) HealthCheck {
 
 // @Summary Check the health of the service
 // @Description Returns the health status of the service
-// @Tags heatlh-check
+// @Tags health-check
 // @Produce application/json
 // @Success 200 {object} service.HealthResponse
-// @Failure 500 {object} string "Internal Server Error"
+// @Failure 500 {object} map[string]string "Internal Server Error"
 // @Router /health [get]
 // Check writes the service health status as a JSON response.
 func (h *healthCheck) Check(c *gin.Context) {

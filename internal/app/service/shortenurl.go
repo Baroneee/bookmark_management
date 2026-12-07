@@ -7,7 +7,7 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/Baroneee/EBVN_Assignment_1/internal/repository"
+	"github.com/Baroneee/EBVN_Assignment_1/internal/app/repository"
 )
 
 const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"

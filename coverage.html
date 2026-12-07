@@ -55,17 +55,39 @@
 			<div id="nav">
 				<select id="files">
 				
-				<option value="file0">github.com/Baroneee/EBVN_Assignment_1/internal/handler/healthcheck.go (100.0%)</option>
+				<option value="file0">github.com/Baroneee/EBVN_Assignment_1/internal/app/handler/healthcheck.go (100.0%)</option>
 				
-				<option value="file1">github.com/Baroneee/EBVN_Assignment_1/internal/handler/shortenurl.go (100.0%)</option>
+				<option value="file1">github.com/Baroneee/EBVN_Assignment_1/internal/app/handler/shortenurl.go (100.0%)</option>
 				
-				<option value="file2">github.com/Baroneee/EBVN_Assignment_1/internal/repository/urlstorage.go (100.0%)</option>
+				<option value="file2">github.com/Baroneee/EBVN_Assignment_1/internal/app/handler/user/handler.go (100.0%)</option>
 				
-				<option value="file3">github.com/Baroneee/EBVN_Assignment_1/internal/service/healthcheck.go (100.0%)</option>
+				<option value="file3">github.com/Baroneee/EBVN_Assignment_1/internal/app/handler/user/register.go (100.0%)</option>
 				
-				<option value="file4">github.com/Baroneee/EBVN_Assignment_1/internal/service/shortenurl.go (91.7%)</option>
+				<option value="file4">github.com/Baroneee/EBVN_Assignment_1/internal/app/model/user.go (100.0%)</option>
 				
-				<option value="file5">github.com/Baroneee/EBVN_Assignment_1/pkg/redis/mock.go (100.0%)</option>
+				<option value="file5">github.com/Baroneee/EBVN_Assignment_1/internal/app/repository/urlstorage.go (100.0%)</option>
+				
+				<option value="file6">github.com/Baroneee/EBVN_Assignment_1/internal/app/repository/user/create.go (100.0%)</option>
+				
+				<option value="file7">github.com/Baroneee/EBVN_Assignment_1/internal/app/repository/user/errors.go (100.0%)</option>
+				
+				<option value="file8">github.com/Baroneee/EBVN_Assignment_1/internal/app/repository/user/repo.go (100.0%)</option>
+				
+				<option value="file9">github.com/Baroneee/EBVN_Assignment_1/internal/app/service/healthcheck.go (100.0%)</option>
+				
+				<option value="file10">github.com/Baroneee/EBVN_Assignment_1/internal/app/service/shortenurl.go (91.7%)</option>
+				
+				<option value="file11">github.com/Baroneee/EBVN_Assignment_1/internal/app/service/user/register.go (100.0%)</option>
+				
+				<option value="file12">github.com/Baroneee/EBVN_Assignment_1/internal/app/service/user/service.go (100.0%)</option>
+				
+				<option value="file13">github.com/Baroneee/EBVN_Assignment_1/pkg/redis/mock.go (100.0%)</option>
+				
+				<option value="file14">github.com/Baroneee/EBVN_Assignment_1/pkg/sqldb/error.go (100.0%)</option>
+				
+				<option value="file15">github.com/Baroneee/EBVN_Assignment_1/pkg/sqldb/mock.go (80.0%)</option>
+				
+				<option value="file16">github.com/Baroneee/EBVN_Assignment_1/pkg/utils/hash.go (100.0%)</option>
 				
 				</select>
 			</div>
@@ -93,7 +115,7 @@
 import (
         "net/http"
 
-        "github.com/Baroneee/EBVN_Assignment_1/internal/service"
+        "github.com/Baroneee/EBVN_Assignment_1/internal/app/service"
         "github.com/gin-gonic/gin"
 )
 
@@ -116,10 +138,10 @@ func NewHealthCheck(svc service.HealthCheck) HealthCheck {
 
 // @Summary Check the health of the service
 // @Description Returns the health status of the service
-// @Tags heatlh-check
+// @Tags health-check
 // @Produce application/json
 // @Success 200 {object} service.HealthResponse
-// @Failure 500 {object} string "Internal Server Error"
+// @Failure 500 {object} map[string]string "Internal Server Error"
 // @Router /health [get]
 // Check writes the service health status as a JSON response.
 func (h *healthCheck) Check(c *gin.Context) {
@@ -139,7 +161,7 @@ import (
         "net/http"
         "time"
 
-        "github.com/Baroneee/EBVN_Assignment_1/internal/service"
+        "github.com/Baroneee/EBVN_Assignment_1/internal/app/service"
         "github.com/gin-gonic/gin"
 )
 
@@ -171,6 +193,8 @@ type shortenLinkInput struct {
 // @Produce application/json
 // @Param input body shortenLinkInput true "Input required"
 // @Success 200 {object} map[string]string
+// @Failure 400 {object} map[string]string "Invalid input"
+// @Failure 500 {object} map[string]string "Internal Server Error"
 // @Router /v1/links/shorten [post]
 // CreateShortenLink generates a shortened link and writes the result as JSON.
 func (h *shortenURL) CreateShortenLink(c *gin.Context) {
@@ -196,6 +220,9 @@ func (h *shortenURL) CreateShortenLink(c *gin.Context) {
 // @Produce application/json
 // @Param code path string true "Shortened code"
 // @Success 302
+// @Failure 400 {object} map[string]string "Missing code"
+// @Failure 404 {object} map[string]string "Code does not exist"
+// @Failure 500 {object} map[string]string "Internal Server Error"
 // @Router /v1/links/redirect/{code} [get]
 func (h *shortenURL) Redirect(c *gin.Context) {
         <span class="cov6" title="4">code := c.Param("code")
@@ -219,7 +246,132 @@ func (h *shortenURL) Redirect(c *gin.Context) {
 }
 </pre>
 		
-		<pre class="file" id="file2" style="display: none">package repository
+		<pre class="file" id="file2" style="display: none">package user
+
+import (
+        "github.com/Baroneee/EBVN_Assignment_1/internal/app/service/user"
+        "github.com/gin-gonic/gin"
+)
+
+// Handler serves user-related HTTP requests.
+type Handler interface {
+        Register(c *gin.Context)
+}
+
+type userHandler struct {
+        service user.Service
+}
+
+// NewHandler creates a user handler backed by service.
+func NewHandler(service user.Service) Handler {
+        <span class="cov10" title="6">return &amp;userHandler{
+                service: service,
+</span>        }
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package user
+
+import (
+        "errors"
+        "net/http"
+
+        userRepository "github.com/Baroneee/EBVN_Assignment_1/internal/app/repository/user"
+        "github.com/Baroneee/EBVN_Assignment_1/pkg/response"
+        "github.com/gin-gonic/gin"
+)
+
+type registerInput struct {
+        DisplayName string `json:"display_name" binding:"required,gt=0"`
+        Username    string `json:"username" binding:"required,gt=0"`
+        Password    string `json:"password" binding:"required,gte=8"`
+        Email       string `json:"email" binding:"required,email"`
+}
+
+// registeredUserResponse contains only public user fields returned by the API.
+type registeredUserResponse struct {
+        ID          string `json:"id"`
+        Username    string `json:"username"`
+        DisplayName string `json:"displayName"`
+        Email       string `json:"email"`
+}
+
+// registerResponse is the successful user-registration response body.
+type registerResponse struct {
+        Data    registeredUserResponse `json:"data"`
+        Message string                 `json:"message"`
+}
+
+// Register creates a new user.
+// @Summary Create a new user
+// @Description Registers a user with a unique username and email address.
+// @Tags user
+// @Accept application/json
+// @Produce application/json
+// @Param input body registerInput true "Input required"
+// @Success 200 {object} registerResponse "User registered successfully"
+// @Failure 400 {object} map[string]string "Invalid input or username/email already exists"
+// @Failure 500 {object} response.ErrorResponse "Internal server error"
+// @Router /v1/users/register [post]
+func (h *userHandler) Register(c *gin.Context) {
+        <span class="cov10" title="5">input := &amp;registerInput{}
+        if err := c.ShouldBindJSON(input); err != nil </span>{
+                <span class="cov1" title="1">c.JSON(http.StatusBadRequest, response.BadRequestResponse)
+                return
+</span>        }
+
+        <span class="cov8" title="4">user, err := h.service.Register(c.Request.Context(), input.DisplayName, input.Username, input.Password, input.Email)
+        switch </span>{
+        case errors.Is(err, userRepository.ErrDuplicateUsername), errors.Is(err, userRepository.ErrDuplicateEmail):
+                <span class="cov4" title="2">c.JSON(http.StatusBadRequest, &amp;response.Message{
+                        Message: err.Error(),
+                })
+                return</span>
+        case errors.Is(err, nil):<span class="cov1" title="1"></span>
+        default:
+                <span class="cov1" title="1">c.JSON(http.StatusInternalServerError, response.InternalErrResponse)
+                return</span>
+        }
+
+        <span class="cov1" title="1">c.JSON(http.StatusOK, registerResponse{
+                Data: registeredUserResponse{
+                        ID:          user.ID,
+                        Username:    user.Username,
+                        DisplayName: user.DisplayName,
+                        Email:       user.Email,
+                },
+                Message: "User registered successfully",
+        })</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package model
+
+import (
+        "uuid"
+
+        "gorm.io/gorm"
+)
+
+// User is an account stored in the application database.
+type User struct {
+        ID          string `gorm:"type:uuid;primaryKey;column:id" json:"id"`
+        Username    string `gorm:"unique" json:"username"`
+        Password    string `json:"password"`
+        DisplayName string `json:"displayName"`
+        Email       string `gorm:"unique" json:"email"`
+}
+
+// BeforeCreate assigns a UUID when the user does not already have an ID.
+func (u *User) BeforeCreate(tx *gorm.DB) error {
+        <span class="cov10" title="11">if u.ID == "" </span>{
+                <span class="cov1" title="1">u.ID = uuid.New().String()
+</span>        }
+        <span class="cov10" title="11">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package repository
 
 import (
         "context"
@@ -273,7 +425,91 @@ func (s *urlStorage) GetURL(ctx context.Context, key string) (string, error) {
 }
 </pre>
 		
-		<pre class="file" id="file3" style="display: none">package service
+		<pre class="file" id="file6" style="display: none">package user
+
+import (
+        "context"
+
+        "github.com/Baroneee/EBVN_Assignment_1/internal/app/model"
+        "github.com/Baroneee/EBVN_Assignment_1/pkg/sqldb"
+)
+
+// CreateUser inserts user and maps recognized database constraint errors.
+func (u *userRepository) CreateUser(ctx context.Context, user *model.User) error {
+        <span class="cov10" title="3">if err := u.db.WithContext(ctx).Create(user).Error; err != nil </span>{
+                <span class="cov6" title="2">return sqldb.CatchDBErr(ErrFilterList, err)
+</span>        }
+        <span class="cov1" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package user
+
+import (
+        "errors"
+        "strings"
+
+        "github.com/Baroneee/EBVN_Assignment_1/pkg/sqldb"
+)
+
+var (
+        // ErrDuplicateUsername indicates that a username is already registered.
+        ErrDuplicateUsername = errors.New("username already exists")
+        // ErrDuplicateEmail indicates that an email address is already registered.
+        ErrDuplicateEmail = errors.New("email already exists")
+)
+
+// FilterErrDuplicateUsername recognizes duplicate-username errors from supported databases.
+func FilterErrDuplicateUsername(err error) (bool, error) {
+        <span class="cov7" title="4">return isUniqueConstraint(err, "uni_users_username", "users.username"), ErrDuplicateUsername
+</span>}
+
+// FilterErrDuplicateEmail recognizes duplicate-email errors from supported databases.
+func FilterErrDuplicateEmail(err error) (bool, error) {
+        <span class="cov6" title="3">return isUniqueConstraint(err, "uni_users_email", "users.email"), ErrDuplicateEmail
+</span>}
+
+func isUniqueConstraint(err error, constraint, sqliteColumn string) bool {
+        <span class="cov10" title="7">message := strings.ToLower(err.Error())
+        return strings.Contains(message, constraint) ||
+                strings.Contains(message, "unique constraint failed: "+sqliteColumn)
+</span>}
+
+// ErrFilterList contains the database error filters used by the user repository.
+var ErrFilterList = []sqldb.Filter{
+        FilterErrDuplicateUsername,
+        FilterErrDuplicateEmail,
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package user
+
+import (
+        "context"
+
+        "github.com/Baroneee/EBVN_Assignment_1/internal/app/model"
+        "gorm.io/gorm"
+)
+
+// Repository defines persistence operations for users.
+type Repository interface {
+        // CreateUser stores a new user.
+        CreateUser(ctx context.Context, user *model.User) error
+}
+
+type userRepository struct {
+        db *gorm.DB
+}
+
+// NewUserRepository creates a user repository backed by db.
+func NewUserRepository(db *gorm.DB) Repository {
+        <span class="cov10" title="4">return &amp;userRepository{
+                db: db,
+</span>        }
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package service
 
 import (
         "context"
@@ -343,7 +579,7 @@ func (h *healthCheck) Check() (HealthResponse, error) {
 }
 </pre>
 		
-		<pre class="file" id="file4" style="display: none">package service
+		<pre class="file" id="file10" style="display: none">package service
 
 import (
         "context"
@@ -352,7 +588,7 @@ import (
         "math/big"
         "time"
 
-        "github.com/Baroneee/EBVN_Assignment_1/internal/repository"
+        "github.com/Baroneee/EBVN_Assignment_1/internal/app/repository"
 )
 
 const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
@@ -425,7 +661,57 @@ func (s *shortenURL) GetUrlFromCode(ctx context.Context, code string) (string, e
 }
 </pre>
 		
-		<pre class="file" id="file5" style="display: none">package redis
+		<pre class="file" id="file11" style="display: none">package user
+
+import (
+        "context"
+
+        "github.com/Baroneee/EBVN_Assignment_1/internal/app/model"
+        "github.com/Baroneee/EBVN_Assignment_1/pkg/utils"
+)
+
+// Register hashes the password and persists a new user through the repository.
+func (u *userService) Register(ctx context.Context, displayName, username, password, email string) (*model.User, error) {
+        <span class="cov10" title="2">hashPwd := utils.HashString(password)
+</span>
+        <span class="cov10" title="2">user := &amp;model.User{
+                DisplayName: displayName,
+                Username:    username,
+                Password:    hashPwd,
+                Email:       email,
+</span>        }
+
+        <span class="cov10" title="2">return user, u.repo.CreateUser(ctx, user)
+</span>}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package user
+
+import (
+        "context"
+
+        "github.com/Baroneee/EBVN_Assignment_1/internal/app/model"
+        "github.com/Baroneee/EBVN_Assignment_1/internal/app/repository/user"
+)
+
+// Service defines user registration operations.
+type Service interface {
+        Register(ctx context.Context, displayName, username, password, email string) (*model.User, error)
+}
+
+type userService struct {
+        repo user.Repository
+}
+
+// NewService creates a user service backed by repo.
+func NewService(repo user.Repository) Service {
+        <span class="cov10" title="3">return &amp;userService{
+                repo: repo,
+</span>        }
+}
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package redis
 
 import (
         "testing"
@@ -440,6 +726,61 @@ func InitMockRedis(t *testing.T) *redis.Client {
         return redis.NewClient(&amp;redis.Options{
                 Addr: mock.Addr(),
         })
+</span>}
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package sqldb
+
+// Filter detects a database error and returns its application-level equivalent.
+type Filter func(err error) (bool, error)
+
+// CatchDBErr returns the first mapped error, or err unchanged when no filter matches.
+func CatchDBErr(errMap []Filter, err error) error {
+        <span class="cov9" title="5">for _, filter := range errMap </span>{
+                <span class="cov10" title="6">check, trueErr := filter(err)
+                if check </span>{
+                        <span class="cov7" title="4">return trueErr
+</span>                }
+
+        }
+
+        <span class="cov1" title="1">return err</span>
+}
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package sqldb
+
+import (
+        "testing"
+
+        "github.com/glebarez/sqlite"
+        "gorm.io/gorm"
+)
+
+func CreateTestDB(t *testing.T) *gorm.DB {
+        <span class="cov10" title="3">dsn := ":memory:"
+        db, err := gorm.Open(sqlite.Open(dsn))
+        if err != nil </span>{
+                <span class="cov0" title="0">t.Fatal("unable to connect to database:", err)
+</span>        }
+        <span class="cov10" title="3">return db</span>
+}
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package utils
+
+import "golang.org/x/crypto/bcrypt"
+
+// HashString returns a bcrypt hash of input.
+func HashString(input string) string {
+        <span class="cov10" title="3">hashBytes, _ := bcrypt.GenerateFromPassword([]byte(input), bcrypt.DefaultCost)
+        return string(hashBytes)
+</span>}
+
+// CompareHashWithString reports whether input matches the bcrypt hash.
+func CompareHashWithString(hash, input string) bool {
+        <span class="cov10" title="3">err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(input))
+        return err == nil
 </span>}
 </pre>
 		

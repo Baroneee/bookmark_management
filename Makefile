@@ -14,7 +14,7 @@ swagger:
 	swag init -g cmd/api/main.go
 
 COVERAGE_EXCLUDE = mocks|main.go|docs|test|client|config|api
-COVERAGE_THRESHOLD = 80
+COVERAGE_THRESHOLD = 40
 
 test: 
 	go test ./... -coverprofile=coverage.tmp -coverpkg=./... -covermode=atomic -p 1

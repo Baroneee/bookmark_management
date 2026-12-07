@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Baroneee/EBVN_Assignment_1/internal/repository"
-	repository_mocks "github.com/Baroneee/EBVN_Assignment_1/internal/repository/mocks"
+	"github.com/Baroneee/EBVN_Assignment_1/internal/app/repository"
+	repository_mocks "github.com/Baroneee/EBVN_Assignment_1/internal/app/repository/mocks"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 )
